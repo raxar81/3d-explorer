@@ -1,0 +1,283 @@
+/* 重置和基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* 按钮样式 */
+button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100% !important;
+    max-height: 40vh;
+  }
+  
+  .viewer-container {
+    flex: 1;
+  }
+  
+  /* 移动端触摸优化 */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  
+  /* 移动端滚动优化 */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  
+  /* 移动端文字大小调整 */
+  h1 {
+    font-size: 18px !important;
+  }
+  
+  h2 {
+    font-size: 16px !important;
+  }
+  
+  h3 {
+    font-size: 14px !important;
+  }
+  
+  /* 移动端间距调整 */
+  .mobile-padding {
+    padding: 10px !important;
+  }
+  
+  .mobile-gap {
+    gap: 8px !important;
+  }
+}
+
+/* 超小屏幕优化 */
+@media (max-width: 480px) {
+  .app-container {
+    padding: 0;
+  }
+  
+  button {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  
+  .mobile-text-small {
+    font-size: 12px !important;
+  }
+}
+
+/* 横屏模式优化 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-landscape {
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .mobile-landscape .sidebar {
+    max-height: 30vh;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  button:active {
+    transform: scale(0.95);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* 禁用移动端的选择和缩放 */
+@media (max-width: 768px) {
+  * {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  input, textarea {
+    -webkit-user-select: text;
+  }
+}
+
+/* 全屏模式优化 */
+:fullscreen {
+  background-color: #1a1a1a;
+}
+
+:-webkit-full-screen {
+  background-color: #1a1a1a;
+}
+
+:-moz-full-screen {
+  background-color: #1a1a1a;
+}
+
+:-ms-fullscreen {
+  background-color: #1a1a1a;
+}
+
+/* 全屏模式下的UI优化 */
+.fullscreen-optimized {
+  transition: all 0.3s ease;
+}
+
+.fullscreen-optimized:fullscreen .header {
+  padding: 8px 15px;
+  opacity: 0.9;
+}
+
+.fullscreen-optimized:fullscreen .viewer-container {
+  border-radius: 0;
+}
+
+/* 全屏模式下的悬浮按钮 */
+.fullscreen-info-button {
+  animation: fadeInSlide 0.5s ease-out;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 全屏模式下的侧边栏动画 */
+.fullscreen-sidebar {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 全屏模式毛玻璃效果 */
+.fullscreen-glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 全屏模式下的悬停效果 */
+.fullscreen-hover {
+  transition: all 0.2s ease;
+}
+
+.fullscreen-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* 全屏按钮样式 */
+.fullscreen-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.fullscreen-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.fullscreen-button:hover::before {
+  left: 100%;
+}
+
+/* 加载动画 */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  border: 2px solid #333;
+  border-top: 2px solid #4CAF50;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+}
